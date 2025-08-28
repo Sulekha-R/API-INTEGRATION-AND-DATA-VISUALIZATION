@@ -1,0 +1,17 @@
+import requests
+
+city_name = 'Kerala'
+API_key = '9dbacac990b901f93c7e4a9800e5781e'
+
+url = f'https://api.openweathermap.org/data/2.5/weather? q={city_name}&appid={API_key}&units=metric'
+
+
+response= requests.get(url)
+data = response.json()
+
+
+if response.status_code == 200:
+    print('weather is',data['weather'][0]['describtion'])
+    print('current Temperature is', data['main']['temp'])
+    print('current Temperature feels like  is', data['main']['feels like'])
+    print('current Temperature feels like is', data['main']['humidity'])
